@@ -7,35 +7,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tasa+Orbiter:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: net et premium mais pétillant, inspiré d'Oversight Supply : fond gris chaud, cartes blanches flottantes, pilules noires.
-   IDEA: une maquette de train posée sur une table de designer, éclairée par une lueur terracotta.
-   PICTURE: la carte 3D low poly plein écran, gares en piliers, rames blanches à bande terracotta.
-   COLOUR and TYPE: gris chaud #f3f3f2, encre #111, accents terracotta #d97757, bleu #146ef5, vert #157a42, or #f5d98a ; Tasa Orbiter + Inter.
-   LAYOUT: panneau-carte flottant à gauche (jour → De → À → résultats), carte à droite ; en bas sur mobile. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#0e0e0e);--panel:light-dark(#ffffff,#1a1a1a);--ink:light-dark(#111111,#f3f3f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#ececea,#2a2a2a);--pink:#d97757;--blue:#146ef5;--yel:#f5d98a;--mint:#157a42;--org:#e8a23c;--soft:light-dark(#fbf1ec,#26201d);--chip:light-dark(#f3f3f2,#242424);--btn:light-dark(#111111,#f3f3f2);--btnink:light-dark(#ffffff,#111111)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: nuit, sobre et pétillante, reprise de Garnements Streaming (AIOStreams) : noir profond, cartes à liseré blanc 10 %, pilules blanches.
+   IDEA: une maquette de réseau ferré éclairée de nuit, halo indigo au-dessus.
+   PICTURE: carte de France plate et sombre, gares et TGV en maquettes low poly qui roulent à l'heure réelle.
+   COLOUR and TYPE: noir #070707, panneaux #0b0b0b, texte #e6e6e6, indigo #6366f1, ciel #38bdf8, violet #a78bfa, émeraude #34d399, ambre #fbbf24 ; Tasa Orbiter + Inter.
+   LAYOUT: panneau flottant à gauche (jour → De → À → résultats), carte à droite ; en bas sur mobile. */
+:root{color-scheme:dark;--bg:#070707;--panel:#0b0b0b;--ink:#e6e6e6;--mute:#8d8d95;--line:rgba(255,255,255,.1);--pink:#6366f1;--blue:#38bdf8;--yel:#fbbf24;--mint:#34d399;--org:#a78bfa;--soft:#12121c;--chip:#161618;--btn:#ffffff;--btnink:#000000;--sea:#070707;--land:#1a1a24;--land2:#101014;--edge:#5a5ea8;--net:#6366f1;--dim:#2c2c36}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #app{position:fixed;inset:0;display:grid;grid-template-columns:420px minmax(0,1fr);background:var(--bg)}
-#map{position:relative;overflow:hidden;margin:10px 10px 10px 0;border-radius:24px}
+#map{position:relative;overflow:hidden;margin:10px 10px 10px 0;border-radius:20px;border:1px solid var(--line)}
 #map canvas{display:block;width:100%;height:100%;touch-action:none}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.lb{position:absolute;transform:translate(-50%,-150%);font:600 12px Inter,sans-serif;white-space:nowrap;padding:2px 8px;border-radius:99px;background:var(--panel);color:var(--ink);box-shadow:0 2px 8px #0000001f;pointer-events:auto;cursor:pointer}
-.lb.o{background:var(--pink);color:#fff;font-size:13px}.lb.d{background:var(--blue);color:#fff;font-size:13px}.lb.t{background:var(--yel);color:#111}
-aside{background:var(--panel);display:flex;flex-direction:column;overflow:hidden;z-index:2;margin:10px;border-radius:24px;box-shadow:0 1px 2px #0000000d,0 12px 40px #0000000f}
-header{padding:20px 22px 12px;color:var(--ink);background:radial-gradient(120% 90% at 50% -30%,#d9775766,transparent 60%),radial-gradient(60% 70% at 95% 0%,#146ef533,transparent 70%)}
+.lb{position:absolute;transform:translate(-50%,-150%);font:600 12px Inter,sans-serif;white-space:nowrap;padding:2px 8px;border-radius:99px;background:var(--panel);color:var(--ink);box-shadow:0 2px 10px #000a;border:1px solid var(--line);pointer-events:auto;cursor:pointer}
+.lb.o{background:var(--pink);color:#fff;font-size:13px}.lb.d{background:var(--blue);color:#031018;font-size:13px}.lb.t{background:var(--yel);color:#111}
+aside{background:var(--panel);display:flex;flex-direction:column;overflow:hidden;z-index:2;margin:10px;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 60px #000c}
+header{padding:20px 22px 12px;color:var(--ink);background:radial-gradient(120% 100% at 50% -20%,rgba(99,102,241,.32),transparent 65%)}
 h1{font:700 32px/1.05 'Tasa Orbiter',Inter,sans-serif;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:10px}
-h1 .z{background:var(--btn);color:var(--btnink);border-radius:99px;padding:2px 14px 4px;transform:rotate(-3deg);display:inline-block;box-shadow:0 8px 20px #d977575c}
+h1 .z{background:var(--btn);color:var(--btnink);border-radius:99px;padding:2px 14px 4px;transform:rotate(-3deg);display:inline-block;box-shadow:0 8px 26px rgba(99,102,241,.55)}
 .sub{font-size:13.5px;margin:6px 0 0;font-weight:500;color:var(--mute)}
 .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 8px;border-bottom:1px solid var(--line);scrollbar-width:thin}
 .day{flex:none;scroll-snap-align:start;min-width:66px;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 8px;text-align:center;cursor:pointer;font:inherit;line-height:1.15}
 .day b{display:block;font:700 15px 'Tasa Orbiter',Inter,sans-serif}.day small{font-size:11.5px;color:var(--mute);font-weight:500}
-.day[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink);box-shadow:0 8px 18px #d9775766}.day[aria-pressed=true] small{color:var(--btnink);opacity:.75}
+.day[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink);box-shadow:0 8px 22px rgba(99,102,241,.5)}.day[aria-pressed=true] small{color:var(--btnink);opacity:.75}
 .scroll{flex:1;overflow:auto;padding:12px 20px 20px}
 .od{position:relative;background:var(--chip);border-radius:20px;padding:6px}
-.fld{position:relative;display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:15px;box-shadow:0 1px 2px #0000000f;padding:0 6px 0 12px;border:2px solid transparent}
-.fld:focus-within{border-color:var(--blue)}
+.fld{position:relative;display:flex;align-items:center;gap:8px;background:#0f0f10;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);padding:0 6px 0 12px;border:2px solid transparent}
+.fld:focus-within{border-color:var(--pink)}
 .fld+.fld{margin-top:6px}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .fld input{flex:1;border:0;background:none;font:600 16px Inter,sans-serif;color:var(--ink);min-height:46px;outline:0}
@@ -57,7 +57,7 @@ h2{font:700 22px/1.2 'Tasa Orbiter',Inter,sans-serif;letter-spacing:-.01em;margi
 h2 em{font-style:normal;color:var(--pink)}
 .hint{font-size:14px;color:var(--mute);margin:4px 0 10px;font-weight:500}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tile{border:0;border-radius:18px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:#111;min-height:66px;transition:transform .15s}.tile:hover{transform:translateY(-2px)}
+.tile{border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:66px;transition:transform .15s}.tile:hover{transform:translateY(-2px)}
 .tile b{display:block;font:700 16px/1.15 'Tasa Orbiter',Inter,sans-serif}.tile small{font-weight:500;font-size:12.5px;opacity:.7}
 .dest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border-radius:14px;cursor:pointer;margin:0 -12px}
 .dest:hover{background:var(--soft)}
@@ -66,10 +66,10 @@ h2 em{font-style:normal;color:var(--pink)}
 .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
 .chip{text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;background:var(--chip);border-radius:8px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .card{border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin:10px 0;cursor:pointer;background:var(--panel)}
-.card.on{border-color:var(--ink);box-shadow:0 12px 30px #0000001a}
+.card.on{border-color:var(--pink);box-shadow:0 12px 34px rgba(99,102,241,.25)}
 .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 22px 'Tasa Orbiter',Inter,sans-serif;font-variant-numeric:tabular-nums}
 .tag{font:600 12.5px Inter,sans-serif;border-radius:99px;padding:2px 9px;white-space:nowrap}
-.tag.dir{background:var(--mint);color:#fff}.tag.c1{background:var(--yel);color:#111}.tag.c2{background:var(--org);color:#fff}
+.tag.dir{background:var(--mint);color:#03140d}.tag.c1{background:var(--yel);color:#111}.tag.c2{background:var(--org);color:#fff}
 .meta{font-size:13.5px;color:var(--mute);font-weight:500}
 .legs{margin-top:8px;display:none}.card.on .legs{display:block}
 .leg{display:grid;grid-template-columns:50px 14px minmax(0,1fr);gap:0 8px;font-size:14.5px}
@@ -85,7 +85,7 @@ footer{padding:10px 22px 14px;font-size:12.5px;color:var(--mute);border-top:1px 
 footer button{font:600 12.5px Inter;border:0;background:var(--chip);color:var(--ink);border-radius:99px;min-height:32px;padding:0 12px;cursor:pointer}
 a{color:var(--blue)}
 a.chip:hover{background:var(--btn);color:var(--btnink)}
-.buy{display:inline-block;margin-left:6px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;box-shadow:0 6px 14px #d977574d;font-size:12.5px;border-radius:99px;padding:3px 10px}
+.buy{display:inline-block;margin-left:6px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;box-shadow:0 6px 16px rgba(99,102,241,.45);font-size:12.5px;border-radius:99px;padding:3px 10px}
 .buy:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #clock{position:absolute;top:12px;right:12px;display:flex;gap:8px;align-items:center;background:var(--panel);border-radius:99px;padding:5px 6px 5px 5px;z-index:3;box-shadow:0 10px 30px #0000001f;max-width:calc(100% - 24px)}
@@ -196,57 +196,71 @@ function loadDay(){rides=D.services.filter(s=>bit(s[5],di)).map(s=>({tn:s[0],o:s
 
 // ---------- scene
 const host=$('map'),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(renderer.domElement);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.5,2000);cam.position.set(0,95,75);
-const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(4,0,2);ctl.maxPolarAngle=1.25;ctl.minDistance=12;ctl.maxDistance=220;ctl.enableDamping=true;ctl.screenSpacePanning=false;
-scene.add(new THREE.HemisphereLight(0xffffff,0x9c8a78,1.15));const sun=new THREE.DirectionalLight(0xfff0d8,1.7);sun.position.set(-40,80,30);scene.add(sun);
-const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-const pal=()=>dark()?{sea:0x0f1d33,fr:0x3a352b,nb:0x232323,line:0xd97757,mt:0x2f7a4c,snow:0xf3f3f2}:{sea:0xa9cbfa,fr:0xf8e5ab,nb:0xeeece7,line:0xd97757,mt:0x4f9e6d,snow:0xffffff};
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.MeshStandardMaterial({roughness:1}));sea.rotation.x=-Math.PI/2;sea.position.y=-.6;scene.add(sea);
-const frMat=new THREE.MeshStandardMaterial({flatShading:true,roughness:.9}),nbMat=new THREE.MeshStandardMaterial({flatShading:true,roughness:1});
-for(const [k,rings] of Object.entries(GEO))for(const r of rings){const sh=new THREE.Shape(r.map(([lo,la])=>new THREE.Vector2(px(lo),-pz(la))));const g=new THREE.ExtrudeGeometry(sh,{depth:k==='FR'?1.1:.5,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-.6,0);scene.add(new THREE.Mesh(g,k==='FR'?frMat:nbMat))}
-const mtMat=new THREE.MeshStandardMaterial({flatShading:true,roughness:1}),snMat=new THREE.MeshStandardMaterial({flatShading:true});
-const MT=[[6.6,45.3,1.6,.55,18],[6.4,44.6,1.2,.55,10],[6.9,46,1,.55,8],[.7,42.95,1.7,.22,14],[2.8,45.4,1.3,.55,10],[7,48.1,.6,.55,5],[6,46.6,.7,.55,5]];
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(const [lo,la,sp,sl,n] of MT)for(let k=0;k<n;k++){const h=.9+rnd()*1.9,r=.6+rnd()*.8,x=px(lo+(rnd()-.5)*sp*1.6),z=pz(la+(rnd()-.5)*sp*sl),ry=rnd()*6;const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,5),mtMat);c.position.set(x,.5+h/2,z);c.rotation.y=ry;scene.add(c);
- if(h>1.9){const s=new THREE.Mesh(new THREE.ConeGeometry(r*.38,h*.38,5),snMat);s.position.set(x,.5+h-h*.19+.01,z);s.rotation.y=ry;scene.add(s)}}
-const stGeo=new THREE.CylinderGeometry(.42,.5,1,6);stGeo.translate(0,.5,0);
-const stMesh=new THREE.InstancedMesh(stGeo,new THREE.MeshStandardMaterial({flatShading:true,roughness:.5}),ST.length);scene.add(stMesh);
-const net=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({transparent:true,opacity:.32}));scene.add(net);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.5,2000);cam.position.set(-1,105,62);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(-1,0,3);ctl.maxPolarAngle=1.1;ctl.minDistance=10;ctl.maxDistance=200;ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.zoomToCursor=true;
+ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};
+scene.add(new THREE.HemisphereLight(0xdfe3ff,0x202030,1.3));const sun=new THREE.DirectionalLight(0xffffff,1.9);sun.position.set(-30,70,40);scene.add(sun);
+const dark=()=>true;
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);const css=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color};
+const pal=()=>({sea:css('--sea'),fr:css('--land'),nb:css('--land2'),edge:css('--edge'),line:css('--net')});
+const flat=g=>{g.rotateX(-Math.PI/2);return g};
+const sea=new THREE.Mesh(flat(new THREE.PlaneGeometry(1400,1400)),new THREE.MeshBasicMaterial());sea.position.y=-.05;scene.add(sea);
+const frMat=new THREE.MeshBasicMaterial(),nbMat=new THREE.MeshBasicMaterial(),edgeMat=new THREE.LineBasicMaterial({transparent:true,opacity:.9});
+for(const [k,rings] of Object.entries(GEO))for(const r of rings){const m=new THREE.Mesh(flat(new THREE.ShapeGeometry(new THREE.Shape(r.map(([lo,la])=>new THREE.Vector2(px(lo),-pz(la)))))),k==='FR'?frMat:nbMat);m.position.y=k==='FR'?.01:0;scene.add(m);
+ if(k==='FR'||k==='BE'||k==='CH'||k==='LU'||k==='DE'||k==='IT'||k==='ES')scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(r.map(([lo,la])=>new THREE.Vector3(px(lo),.03,pz(la)))),edgeMat))}
+// low poly helpers: merged geometry with vertex colours
+function part(g,col){g=g.toNonIndexed();g.computeVertexNormals();const n=g.attributes.position.count,c=new Float32Array(n*3),cc=new THREE.Color(col);for(let i=0;i<n;i++)cc.toArray(c,i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));return g}
+function merge(gs){const P=[],N=[],C=[];for(const g of gs){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);C.push(...g.attributes.color.array)}const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(P,3));m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));m.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return m}
+const box=(w,h,d,x,y,z)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,z||0);return g};
+const prism=(l,w,h,x,y,z)=>{const s=new THREE.Shape([new THREE.Vector2(-w/2,0),new THREE.Vector2(w/2,0),new THREE.Vector2(0,h)]);const g=new THREE.ExtrudeGeometry(s,{depth:l,bevelEnabled:false});g.translate(0,0,-l/2);g.rotateY(Math.PI/2);g.translate(x,y,z||0);return g};
+const pyr=(r,h,x,y,z)=>{const g=new THREE.ConeGeometry(r,h,4);g.rotateY(Math.PI/4);g.translate(x,y+h/2,z||0);return g};
+// gare : quai, hall à fronton, verrière, tour horloge
+const WALL=0xe9e7f2,TRIM=0x9a98ad,GLASS=0x1b1d2e,BASE=0x3a3b4a;
+const stBodyGeo=merge([part(box(2.2,.1,1.3,0,.05),BASE),part(box(1.3,.62,.7,.1,.41,-.05),WALL),part(box(1.34,.06,.74,.1,.75,-.05),TRIM),
+ part(box(.16,.3,.02,-.25,.42,.31),GLASS),part(box(.16,.3,.02,.1,.42,.31),GLASS),part(box(.16,.3,.02,.45,.42,.31),GLASS),
+ part(box(.3,1.25,.3,-.72,.72,-.12),WALL),part(box(.32,.05,.32,-.72,1.32,-.12),TRIM),part(box(.16,.16,.02,-.72,1.12,.04),0xffffff),
+ part(box(1.9,.04,.36,0,.36,.52),TRIM),part(box(.04,.3,.04,-.8,.2,.66),TRIM),part(box(.04,.3,.04,.85,.2,.66),TRIM)]);
+const stAccGeo=merge([part(prism(1.38,.82,.38,.1,.78,-.05),0xffffff),part(pyr(.26,.42,-.72,1.35,-.12),0xffffff),part(prism(1.95,.42,.12,0,.38,.52),0xffffff)]);
+const modelMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});
+const stBody=new THREE.InstancedMesh(stBodyGeo,modelMat,ST.length);scene.add(stBody);
+const stMesh=new THREE.InstancedMesh(stAccGeo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),ST.length);scene.add(stMesh);
+const net=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({transparent:true,opacity:.4}));scene.add(net);
 const hiGroup=new THREE.Group();scene.add(hiGroup);
-function part(g,col){g=g.toNonIndexed();const n=g.attributes.position.count,c=new Float32Array(n*3),cc=new THREE.Color(col);for(let i=0;i<n;i++)cc.toArray(c,i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));return g}
-function merge(gs){const P=[],N=[],C=[];for(const g of gs){g.computeVertexNormals();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);C.push(...g.attributes.color.array)}const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(P,3));m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));m.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return m}
-const bx=(w,h,d,x,y)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,0);return g};
-const nose=new THREE.ConeGeometry(.3,.62,4);nose.rotateZ(-Math.PI/2);nose.rotateX(Math.PI/4);nose.scale(1,.7,.7);nose.translate(.86,.27,0);
-const trGeo=merge([part(bx(1.5,.42,.42,-.2,.31),0xffffff),part(nose,0xffffff),part(bx(1.52,.1,.44,-.2,.22),0xd97757),part(bx(1.2,.1,.435,-.25,.41),0x111111),part(bx(1.3,.06,.3,-.25,.55),0xc9c6bf)]);
-let trMesh=null;
-function buildTrains(){if(trMesh){scene.remove(trMesh);trMesh.dispose()}trMesh=new THREE.InstancedMesh(trGeo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.5}),Math.max(1,runs.length));trMesh.count=0;scene.add(trMesh)}
-function buildNet(){const seen=new Set(),P=[];for(const r of runs)for(let k=1;k<r.st.length;k++){const a=r.st[k-1],b=r.st[k],key=a<b?a+'-'+b:b+'-'+a;if(seen.has(key))continue;seen.add(key);P.push(ST[a].x,.65,ST[a].z,ST[b].x,.65,ST[b].z)}net.geometry.dispose();net.geometry=new THREE.BufferGeometry();net.geometry.setAttribute('position',new THREE.Float32BufferAttribute(P,3))}
+// TGV : motrice profilée + 2 voitures
+function noseCar(len,flip){const s=new THREE.Shape();s.moveTo(-len/2,.08);s.lineTo(len/2-.55,.08);s.lineTo(len/2-.12,.12);s.quadraticCurveTo(len/2+.05,.16,len/2,.24);s.lineTo(len/2-.45,.44);s.lineTo(-len/2,.46);s.closePath();
+ const g=new THREE.ExtrudeGeometry(s,{depth:.4,bevelEnabled:false,curveSegments:3});g.translate(0,0,-.2);if(flip)g.rotateY(Math.PI);return g}
+function trainGeo(acc){const L=1.15,C=.95,gap=.05,x1=C+L/2+gap+C/2,parts=[];
+ const car=(x,len,nose,flip)=>{const g=nose?noseCar(len,flip):box(len,.38,.4,0,.27);g.translate(x,0,0);parts.push(part(g,0xf4f4f8));
+  parts.push(part(box(len*.92,.07,.41,x+(nose?(flip?.06:-.06):0),.2),acc));parts.push(part(box(len*.8,.08,.415,x+(nose?(flip?.12:-.12):0),.34),0x1b1d2e));parts.push(part(box(len*.7,.06,.3,x,.05),0x2b2c38))};
+ car(x1,L,true,false);car(C/2+gap/2,C,false);car(-C/2-gap/2,C,false);car(-x1,L,true,true);return merge(parts)}
+let trMesh=null,trGeo=null;
+function buildTrains(){trGeo&&trGeo.dispose();trGeo=trainGeo(css('--pink'));if(trMesh){scene.remove(trMesh);trMesh.dispose()}trMesh=new THREE.InstancedMesh(trGeo,modelMat,Math.max(1,runs.length));trMesh.count=0;scene.add(trMesh)}
+function buildNet(){const seen=new Set(),P=[];for(const r of runs)for(let k=1;k<r.st.length;k++){const a=r.st[k-1],b=r.st[k],key=a<b?a+'-'+b:b+'-'+a;if(seen.has(key))continue;seen.add(key);P.push(ST[a].x,.06,ST[a].z,ST[b].x,.06,ST[b].z)}net.geometry.dispose();net.geometry=new THREE.BufferGeometry();net.geometry.setAttribute('position',new THREE.Float32BufferAttribute(P,3))}
 const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SC=new THREE.Vector3(1,1,1),UP=new THREE.Vector3(0,1,0);
-const LEVC=['#d97757','#e8a23c','#f5d98a','#157a42'];
-function applyPal(){const p=pal();sea.material.color.set(p.sea);frMat.color.set(p.fr);nbMat.color.set(p.nb);mtMat.color.set(p.mt);snMat.color.set(p.snow);net.material.color.set(p.line);scene.background=new THREE.Color(p.sea);paint()}
-function arc(a,b,col,rad){const A=ST[a],B=ST[b],d=Math.hypot(A.x-B.x,A.z-B.z),cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(A.x,1,A.z),new THREE.Vector3((A.x+B.x)/2,1.2+d*.22,(A.z+B.z)/2),new THREE.Vector3(B.x,1,B.z));hiGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cv,28,rad,6),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.3})))}
+const LEVC=()=>[css('--pink'),css('--org'),css('--yel'),css('--mint')];
+function applyPal(){const p=pal();sea.material.color.set(p.sea);frMat.color.set(p.fr);nbMat.color.set(p.nb);edgeMat.color.set(p.edge);net.material.color.set(p.line);scene.background=new THREE.Color(p.sea);paint()}
+function arc(a,b,col,rad){const A=ST[a],B=ST[b],d=Math.hypot(A.x-B.x,A.z-B.z),cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(A.x,.4,A.z),new THREE.Vector3((A.x+B.x)/2,.8+d*.2,(A.z+B.z)/2),new THREE.Vector3(B.x,.4,B.z));hiGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cv,32,rad,6),new THREE.MeshBasicMaterial({color:col})))}
 function clearHi(){for(const m of [...hiGroup.children]){m.geometry.dispose();m.material.dispose();hiGroup.remove(m)}}
-
 // ---------- state
 const S={o:null,d:null,k:1,level:null,dests:new Map(),res:[],on:0,show:6};
 const oSet=()=>new Set(S.o?S.o.ids:[]),dSet=()=>new Set(S.d?S.d.ids:[]);
 function paint(){const c=new THREE.Color(),O=oSet(),Dd=dSet(),trip=new Set();if(S.res[S.on])for(const l of S.res[S.on]){trip.add(l.o);trip.add(l.d)}
  const mx=Math.max(1,...dep.map(s=>s.size));
- ST.forEach(s=>{const n=dep[s.i].size,h=n?.7+Math.log2(1+n)*.6:.3;M4.compose(V.set(s.x,.5,s.z),Q.identity(),SC.set(1,h,1));stMesh.setMatrixAt(s.i,M4);
-  if(O.has(s.i))c.set('#d97757');else if(Dd.has(s.i))c.set('#146ef5');else if(trip.has(s.i))c.set('#157a42');
-  else if(S.level&&S.level[s.i]>=0)c.set(LEVC[Math.min(S.level[s.i],3)]);else if(S.o&&!S.d)c.set(S.dests.has(s.i)?'#e8a23c':(dark()?'#3a3a3a':'#d6d3cc'));
-  else{const z=n/mx;c.set(z>.5?'#d97757':z>.2?'#146ef5':z>.05?'#157a42':'#e8a23c')}stMesh.setColorAt(s.i,c)});
- stMesh.instanceMatrix.needsUpdate=true;if(stMesh.instanceColor)stMesh.instanceColor.needsUpdate=true;setLabels()}
+ ST.forEach(s=>{const n=dep[s.i].size;const sc=n?.7+Math.log2(1+n)*.16:.5;Q.setFromAxisAngle(UP,-.35);M4.compose(V.set(s.x,0,s.z),Q,SC.set(sc,sc,sc));stMesh.setMatrixAt(s.i,M4);stBody.setMatrixAt(s.i,M4);
+  if(O.has(s.i))c.set(css('--pink'));else if(Dd.has(s.i))c.set(css('--blue'));else if(trip.has(s.i))c.set(css('--mint'));
+  else if(S.level&&S.level[s.i]>=0)c.set(LEVC()[Math.min(S.level[s.i],3)]);else if(S.o&&!S.d)c.set(S.dests.has(s.i)?css('--org'):css('--dim'));
+  else{const z=n/mx;c.set(z>.5?css('--pink'):z>.2?css('--blue'):z>.05?css('--mint'):css('--org'))}stMesh.setColorAt(s.i,c)});
+ stBody.instanceMatrix.needsUpdate=true;stMesh.instanceMatrix.needsUpdate=true;if(stMesh.instanceColor)stMesh.instanceColor.needsUpdate=true;setLabels()}
 // ---------- labels
 const LB=$('labels');let labelIds=[];
 function setLabels(){const O=oSet(),Dd=dSet(),ids=new Set([...O,...Dd]);
  if(S.res[S.on])for(const l of S.res[S.on]){ids.add(l.o);ids.add(l.d)}
  else if(S.o)[...S.dests.keys()].sort((a,b)=>S.dests.get(b).length-S.dests.get(a).length).slice(0,14).forEach(i=>ids.add(i));
- const far=cam.position.distanceTo(ctl.target)>80;ST.map(s=>s.i).filter(i=>dep[i].size).sort((a,b)=>dep[b].size-dep[a].size).slice(0,far?(innerWidth<820?10:22):80).forEach(i=>ids.add(i));
+ const far=cam.position.distanceTo(ctl.target)>70;ST.map(s=>s.i).filter(i=>dep[i].size).sort((a,b)=>dep[b].size-dep[a].size).slice(0,far?(innerWidth<820?10:22):80).forEach(i=>ids.add(i));
  labelIds=[...ids];LB.innerHTML=labelIds.map(i=>`<div class="lb${O.has(i)?' o':Dd.has(i)?' d':''}" data-i="${i}">${esc(ST[i].name)}</div>`).join('')}
 let lastFar=null;
-function placeLabels(){const far=cam.position.distanceTo(ctl.target)>80;if(far!==lastFar){lastFar=far;setLabels()}
- const r=host.getBoundingClientRect(),els=LB.children,boxes=[];for(let k=0;k<els.length;k++){const s=ST[labelIds[k]];V.set(s.x,2.4,s.z).project(cam);const x=(V.x+1)/2*r.width,y=(1-V.y)/2*r.height,e=els[k],w=e.offsetWidth||80,b=[x-w/2,y-36,x+w/2,y-14],pri=e.classList.contains('o')||e.classList.contains('d');
+function placeLabels(){const far=cam.position.distanceTo(ctl.target)>70;if(far!==lastFar){lastFar=far;setLabels()}
+ const r=host.getBoundingClientRect(),els=LB.children,boxes=[];for(let k=0;k<els.length;k++){const s=ST[labelIds[k]];V.set(s.x,1.7,s.z).project(cam);const x=(V.x+1)/2*r.width,y=(1-V.y)/2*r.height,e=els[k],w=e.offsetWidth||80,b=[x-w/2,y-30,x+w/2,y-8],pri=e.classList.contains('o')||e.classList.contains('d');
   const hide=V.z>1||(!pri&&boxes.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3])));e.style.display=hide?'none':'';if(!hide)boxes.push(b);e.style.left=x+'px';e.style.top=y+'px'}}
 LB.addEventListener('click',e=>{const l=e.target.closest('.lb');if(l)pickStation(+l.dataset.i)});
 
@@ -289,10 +303,10 @@ const res=$('res');
 function update(){clearHi();S.level=null;S.res=[];S.on=0;S.show=6;$('xo').hidden=!S.o;$('xd').hidden=!S.d;$('qo').value=S.o?S.o.label:'';$('qd').value=S.d?S.d.label:'';
  $('opts').style.display=S.o?'':'none';
  if(!S.o)viewHome();else if(!S.d)viewFrom();else viewTrip();paint()}
-function viewHome(){S.dests=new Map();const top=PLACES.filter(p=>!p.group&&dep[p.ids[0]].size).sort((a,b)=>score(b)-score(a)).slice(0,10),cols=['#f6dccf','#d3e4fd','#fbefc8','#d4ead9','#ecebe7'];
+function viewHome(){S.dests=new Map();const top=PLACES.filter(p=>!p.group&&dep[p.ids[0]].size).sort((a,b)=>score(b)-score(a)).slice(0,10),cols=['rgba(99,102,241,.18)','rgba(56,189,248,.14)','rgba(167,139,250,.16)','rgba(52,211,153,.13)','rgba(251,191,36,.12)'];
  res.innerHTML=`<h2>Choisis une gare de départ</h2><p class="hint">Tape une ville, clique une gare sur la carte, ou pars d'une de celles-ci :</p><div class="tiles">${top.map((p,k)=>`<button class="tile" data-i="${p.ids[0]}" style="background:${cols[k%5]}"><b>${esc(p.label)}</b><small>${dep[p.ids[0]].size} départs gratuits</small></button>`).join('')}</div>`}
 function viewFrom(){const O=oSet(),g=new Map();for(const r of rides)if(O.has(r.o)&&!O.has(r.d)){if(!g.has(r.d))g.set(r.d,[]);g.get(r.d).push(r)}S.dests=g;
- for(const d of g.keys())for(const o of O)if(rides.some(r=>r.o===o&&r.d===d)){arc(o,d,0xd97757,.08);break}
+ for(const d of g.keys())for(const o of O)if(rides.some(r=>r.o===o&&r.d===d)){arc(o,d,css('--pink'),.12);break}
  const list=[...g.entries()].sort((a,b)=>b[1].length-a[1].length);
  res.innerHTML=`<h2><em>${list.length}</em> destination${list.length>1?'s':''} en direct à 0 €</h2>
  <p class="hint">Touche une destination pour ses itinéraires, ou un horaire pour réserver sur SNCF Connect. Avec des correspondances, jusqu'où peux-tu aller ?</p>
@@ -306,12 +320,12 @@ function renderTrips(){const L=S.res,n=Math.min(S.show,L.length),fast=Math.min(.
   j.forEach((l,q)=>{if(q){const p=j[q-1],w=l.dep-p.arr;legs+=`<div class="wait">${l.tn===p.tn&&l.o===p.d?'↻ Reste dans le train':(l.o!==p.d?'🚇 Change de gare pour '+esc(ST[l.o].name)+' · ':'⏱ Correspondance · ')+(l.tn===p.tn&&l.o===p.d?'':dur(w))}</div>`}
    legs+=`<div class="leg"><b>${hm(l.dep)}</b><span class="dot" style="background:var(--pink);margin-top:6px"></span><span><b>${esc(ST[l.o].name)}</b></span><span></span><i></i><span class="ln">Train ${esc(l.tn)} · ${dur(l.arr-l.dep)} <a class="buy" href="${sncf(l.o,l.d,l.dep)}" target="_blank" rel="noopener">Réserver ce billet ↗</a></span><b>${hm(l.arr)}</b><span class="dot" style="background:var(--blue);margin-top:6px"></span><span><b>${esc(ST[l.d].name)}</b></span></div>`});
   return `<div class="card${k===S.on?' on':''}" data-k="${k}" tabindex="0"><div class="top"><span>${hm(j[0].dep)} → ${hm(j.at(-1).arr)}</span><span class="tag ${c?c>1?'c2':'c1':'dir'}">${c?c+' corresp.':'Direct'}</span></div><div class="meta">${dur(tot)}${tot===fast?' · le plus rapide':''} · ${j.map(l=>esc(ST[l.d].name)).slice(0,-1).join(', ')||'sans changement'}</div><div class="legs">${legs}</div></div>`}).join('')+(L.length>n?`<button class="btn more" id="more">Voir ${L.length-n} autres trajets</button>`:'')}
-function showTrip(k){S.on=k;clearHi();const j=S.res[k];if(!j)return;const cols=[0x146ef5,0x157a42,0xe8a23c,0xd97757];j.forEach((l,q)=>arc(l.o,l.d,cols[q%4],.16));[...res.querySelectorAll('.card')].forEach(c=>c.classList.toggle('on',+c.dataset.k===k));paint()}
+function showTrip(k){S.on=k;clearHi();const j=S.res[k];if(!j)return;const cols=[css('--blue'),css('--mint'),css('--org'),css('--pink')];j.forEach((l,q)=>arc(l.o,l.d,cols[q%4],.2));[...res.querySelectorAll('.card')].forEach(c=>c.classList.toggle('on',+c.dataset.k===k));paint()}
 res.addEventListener('click',e=>{const t=e.target;if(t.closest('a'))return;
  const tile=t.closest('.tile');if(tile){S.o=place(+tile.dataset.i);return update()}
  const ds=t.closest('.dest');if(ds){S.d=place(+ds.dataset.d);return update()}
  const lb=t.closest('#lseg button');if(lb){const k=+lb.dataset.l;[...lb.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',b===lb));S.level=k?reach(k):null;
-  if(S.level){const cnt=[0,0,0,0];S.level.forEach(v=>{if(v>=0)cnt[Math.min(v,3)]++});$('lcnt').innerHTML=cnt.slice(0,k+1).map((c,q)=>`<span style="color:${LEVC[q]}">●</span> ${q?q+' corresp.':'direct'} : ${c} gares`).join(' · ')}else $('lcnt').textContent='';paint();return}
+  if(S.level){const cnt=[0,0,0,0];S.level.forEach(v=>{if(v>=0)cnt[Math.min(v,3)]++});$('lcnt').innerHTML=cnt.slice(0,k+1).map((c,q)=>`<span style="color:${LEVC()[q]}">●</span> ${q?q+' corresp.':'direct'} : ${c} gares`).join(' · ')}else $('lcnt').textContent='';paint();return}
  if(t.id==='more'){S.show+=10;renderTrips();return}
  const c=t.closest('.card');if(c){showTrip(+c.dataset.k)}});
 res.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.dest,.card'))e.target.click()});
@@ -324,8 +338,8 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)re
 const ray=new THREE.Raycaster(),NDC=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
 renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=renderer.domElement.getBoundingClientRect();NDC.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(NDC,cam);
- const h=ray.intersectObject(stMesh)[0];let i=h?h.instanceId:null;
- if(i==null){const p=ray.ray.intersectPlane(new THREE.Plane(UP,-.6),V);if(p){let bd=2;ST.forEach(s=>{const dd=Math.hypot(s.x-p.x,s.z-p.z);if(dd<bd){bd=dd;i=s.i}})}}
+ const h=ray.intersectObjects([stMesh,stBody])[0];let i=h?h.instanceId:null;
+ if(i==null){const p=ray.ray.intersectPlane(new THREE.Plane(UP,0),V);if(p){let bd=2;ST.forEach(s=>{const dd=Math.hypot(s.x-p.x,s.z-p.z);if(dd<bd){bd=dd;i=s.i}})}}
  if(i!=null)pickStation(i)});
 
 // ---------- clock
@@ -333,16 +347,15 @@ let T=420,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=perf
 const syncPP=()=>{$('pp').textContent=play?'❚❚':'▶';$('pp').setAttribute('aria-label',play?'Pause':'Lecture')};syncPP();
 $('pp').addEventListener('click',()=>{play=!play;syncPP()});$('tm').addEventListener('input',()=>{T=+$('tm').value});
 function placeTrains(){let n=0;for(const r of runs){const t=r.t;if(T<t[0]||T>t[t.length-1])continue;let k=1;while(k<t.length-1&&t[k]<T)k++;const a=ST[r.st[k-1]],b=ST[r.st[k]],f=t[k]>t[k-1]?Math.min(1,Math.max(0,(T-t[k-1])/(t[k]-t[k-1]))):0;
-  V.set(a.x+(b.x-a.x)*f,.62,a.z+(b.z-a.z)*f);Q.setFromAxisAngle(UP,Math.atan2(-(b.z-a.z),b.x-a.x));M4.compose(V,Q,SC.set(1.7,1.7,1.7));trMesh.setMatrixAt(n++,M4)}
- trMesh.count=n;trMesh.instanceMatrix.needsUpdate=true;$('legend').innerHTML=`<span>${n}</span> TGV gratuits roulent à ${hm(Math.floor(T))} · glisse pour tourner, molette pour zoomer`}
-let fitted=false;
-function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!fitted){fitted=true;const a=Math.max(.5,w/h);if(a<1.1)cam.position.set(0,112/a,88/a)}}
+  V.set(a.x+(b.x-a.x)*f,.02,a.z+(b.z-a.z)*f);Q.setFromAxisAngle(UP,Math.atan2(-(b.z-a.z),b.x-a.x));M4.compose(V,Q,SC.set(.75,.75,.75));trMesh.setMatrixAt(n++,M4)}
+ trMesh.count=n;trMesh.instanceMatrix.needsUpdate=true;$('legend').innerHTML=`<span>${n}</span> TGV gratuits roulent à ${hm(Math.floor(T))} · glisse pour déplacer, clic droit pour pivoter, molette pour zoomer`}
+let fitted=false;function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!fitted){fitted=true;const a=Math.max(.5,w/h);if(a<1.25){const f=1.25/a;cam.position.set(-1,105*f,62*f)}}}
 const ro=new ResizeObserver(resize);ro.observe(host);
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(play){T+=dt*(+$('spd').value)/60;if(T>=1440)T-=1440;$('tm').value=Math.floor(T)}
  $('clk').textContent=hm(Math.floor(T));placeTrains();ctl.update();renderer.render(scene,cam);placeLabels();requestAnimationFrame(frame)}
 function setDay(){loadDay();buildNet();buildTrains();update()}
 new MutationObserver(applyPal).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyPal);
+
 if(D.dates[di]===tds)T=today.getHours()*60+today.getMinutes();
 loadDay();buildNet();buildTrains();applyPal();update();resize();requestAnimationFrame(frame);
 }
