@@ -2,7 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TGV Max 0 €">
 <title>TGV Max à 0 €</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tasa+Orbiter:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,7 +102,29 @@ a.chip:hover{background:var(--btn);color:var(--btnink)}
 #load small{display:block;font:500 14px Inter;color:var(--mute);margin-top:6px}
 #legend{position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:600;background:var(--panel);padding:7px 14px;border-radius:99px;z-index:3;box-shadow:0 8px 24px #0000001a;max-width:calc(100% - 24px)}
 #legend span{color:var(--pink)}
-@media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,44vh) minmax(0,1fr)}#map{grid-row:1;margin:8px 8px 0}aside{grid-row:2;margin:8px}header{padding:10px 16px 8px}h1{font-size:23px}.days{padding:8px 16px 6px}.scroll{padding:10px 16px 16px}#clock input{width:80px}#clock output{font-size:18px;min-width:50px}#legend{display:none}}
+.grab{display:none}
+@media(max-width:820px){
+ #app{display:block}
+ #map{position:fixed;inset:0;margin:0;border-radius:0;border:0}
+ aside{position:fixed;left:0;right:0;bottom:0;margin:0;height:var(--sh,50dvh);border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -14px 40px #000d;transition:height .28s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y}
+ aside.drag{transition:none}
+ .grab{display:flex;justify-content:center;align-items:center;height:26px;flex:none;cursor:grab;touch-action:none;border:0;background:none;width:100%;padding:0}
+ .grab::before{content:"";width:44px;height:5px;border-radius:99px;background:#ffffff40}
+ header{padding:0 16px 6px;touch-action:none;background:none}
+ h1{font-size:21px}h1 .z{padding:1px 10px 3px}
+ .sub{display:none}
+ .days{padding:4px 16px 8px;gap:5px}.day{min-width:58px;min-height:50px;padding:3px 6px}.day b{font-size:14px}
+ .scroll{padding:10px 16px 16px;overscroll-behavior:contain}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .opts{gap:6px 10px}
+ .sug{max-height:42dvh}
+ #clock{top:calc(env(safe-area-inset-top) + 10px);right:10px;padding:4px 5px 4px 4px;gap:6px}
+ #clock input{display:none}#clock output{font-size:17px;min-width:48px}#pp{width:36px;height:36px}
+ #legend{display:none}
+ footer{padding:6px 16px calc(6px + env(safe-area-inset-bottom));flex-wrap:nowrap;font-size:11.5px}footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer button{flex:none}
+ #mfit{display:flex}
+}
+#mfit{display:none;position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;align-items:center;justify-content:center;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
@@ -107,7 +134,8 @@ a.chip:hover{background:var(--btn);color:var(--btnink)}
 </head>
 <body>
 <div id="app">
-<aside>
+<aside id="sheet">
+ <button class="grab" id="grab" aria-label="Agrandir ou réduire le panneau"></button>
  <header><h1>TGV Max à <span class="z">0 €</span></h1><p class="sub" id="stats">Chargement des trajets gratuits…</p></header>
  <div class="days" id="days" aria-label="Jour du voyage"></div>
  <div class="scroll" id="scroll">
@@ -130,6 +158,7 @@ a.chip:hover{background:var(--btn);color:var(--btnink)}
  <div id="labels"></div>
  <div id="clock"><button id="pp" aria-label="Pause">❚❚</button><output id="clk">07:00</output><input type="range" id="tm" min="0" max="1439" value="420" aria-label="Heure simulée"><select id="spd" aria-label="Vitesse"><option value="60">×60</option><option value="300" selected>×300</option><option value="1200">×1200</option></select></div>
  <div id="legend"></div>
+ <button id="mfit" aria-label="Recentrer la carte">⌖</button>
 </div>
 </div>
 <script type="module">
@@ -195,9 +224,9 @@ function loadDay(){rides=D.services.filter(s=>bit(s[5],di)).map(s=>({tn:s[0],o:s
  $('stats').textContent=`${rides.length} trajets à 0 € le ${t}, entre ${ST.length} grandes gares`}
 
 // ---------- scene
-const host=$('map'),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(renderer.domElement);
+const host=$('map'),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<820?1.6:2));host.prepend(renderer.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.5,2000);cam.position.set(-1,105,62);
-const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(-1,0,3);ctl.maxPolarAngle=1.1;ctl.minDistance=10;ctl.maxDistance=200;ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.zoomToCursor=true;
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(-1,0,3);ctl.maxPolarAngle=1.1;ctl.minDistance=10;ctl.maxDistance=420;ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.zoomToCursor=true;
 ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};
 scene.add(new THREE.HemisphereLight(0xdfe3ff,0x202030,1.3));const sun=new THREE.DirectionalLight(0xffffff,1.9);sun.position.set(-30,70,40);scene.add(sun);
 const dark=()=>true;
@@ -246,7 +275,7 @@ const S={o:null,d:null,k:1,level:null,dests:new Map(),res:[],on:0,show:6};
 const oSet=()=>new Set(S.o?S.o.ids:[]),dSet=()=>new Set(S.d?S.d.ids:[]);
 function paint(){const c=new THREE.Color(),O=oSet(),Dd=dSet(),trip=new Set();if(S.res[S.on])for(const l of S.res[S.on]){trip.add(l.o);trip.add(l.d)}
  const mx=Math.max(1,...dep.map(s=>s.size));
- const fromV=S.o&&!S.d&&S.level;ST.forEach(s=>{const n=dep[s.i].size;let sc=n?.7+Math.log2(1+n)*.16:.5;if(fromV&&!O.has(s.i)&&S.level[s.i]<0)sc=.0001;Q.setFromAxisAngle(UP,-.35);M4.compose(V.set(s.x,0,s.z),Q,SC.set(sc,sc,sc));stMesh.setMatrixAt(s.i,M4);stBody.setMatrixAt(s.i,M4);
+ const fromV=S.o&&!S.d&&S.level;ST.forEach(s=>{const n=dep[s.i].size;let sc=(n?.7+Math.log2(1+n)*.16:.5)*(innerWidth<820?1.5:1);if(fromV&&!O.has(s.i)&&S.level[s.i]<0)sc=.0001;Q.setFromAxisAngle(UP,-.35);M4.compose(V.set(s.x,0,s.z),Q,SC.set(sc,sc,sc));stMesh.setMatrixAt(s.i,M4);stBody.setMatrixAt(s.i,M4);
   if(O.has(s.i))c.set(css('--pink'));else if(Dd.has(s.i))c.set(css('--blue'));else if(trip.has(s.i))c.set(css('--mint'));
   else if(fromV&&S.level[s.i]>=0)c.set(LEVC()[Math.min(S.level[s.i],2)]);else if(fromV)c.set(css('--dim'));
   else{const z=n/mx;c.set(z>.5?css('--pink'):z>.2?css('--blue'):z>.05?css('--mint'):css('--org'))}stMesh.setColorAt(s.i,c)});
@@ -272,7 +301,7 @@ const score=p=>p.ids.reduce((a,i)=>a+dep[i].size,0)+(p.group?999:0);
 function combo(inp,box,xb,key){let list=[],ix=0;
  const render=()=>{list=match(inp.value);ix=0;box.innerHTML=list.length?list.map((p,k)=>`<div role="option" data-k="${k}" aria-selected="${k===ix}">${esc(p.label)}<small>${p.ids.reduce((a,i)=>a+dep[i].size,0)} départs</small></div>`).join(''):'<div>Aucune gare principale trouvée</div>';box.hidden=false;inp.setAttribute('aria-expanded','true')};
  const close=()=>{box.hidden=true;inp.setAttribute('aria-expanded','false')};
- const choose=p=>{close();S[key]=p;inp.value=p.label;update()};
+ const choose=p=>{close();S[key]=p;inp.value=p.label;update();setSheet('mid');if(MOB.matches)setTimeout(()=>$('res').scrollIntoView({block:'start',behavior:'smooth'}),320)};
  inp.addEventListener('focus',()=>{inp.select();render()});inp.addEventListener('input',render);
  inp.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ix=(ix+(e.key==='ArrowDown'?1:list.length-1))%Math.max(1,list.length);[...box.children].forEach((c,k)=>c.setAttribute('aria-selected',k===ix))}else if(e.key==='Enter'&&list[ix]){e.preventDefault();choose(list[ix]);inp.blur()}else if(e.key==='Escape')close()});
  box.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-k]');if(c){e.preventDefault();choose(list[+c.dataset.k]);inp.blur()}});
@@ -280,7 +309,7 @@ function combo(inp,box,xb,key){let list=[],ix=0;
  xb.addEventListener('click',()=>{S[key]=null;inp.value='';update();inp.focus()})}
 combo($('qo'),$('so'),$('xo'),'o');combo($('qd'),$('sd'),$('xd'),'d');
 const place=i=>PLACES.find(p=>!p.group&&p.ids[0]===i);
-function pickStation(i){if(S.o&&!S.d&&S.dests.has(i))S.d=place(i);else if(S.o&&S.d&&S.d.ids.includes(i))return;else{S.o=place(i);S.d=null}update()}
+function pickStation(i){setSheet('mid');if(MOB.matches)setTimeout(()=>$('res').scrollIntoView({block:'start',behavior:'smooth'}),320);if(S.o&&!S.d&&S.dests.has(i))S.d=place(i);else if(S.o&&S.d&&S.d.ids.includes(i))return;else{S.o=place(i);S.d=null}update()}
 
 // ---------- planner
 function rounds(O,t0,K,tmin){const B=[ST.map(()=>null)];for(const o of O)B[0][o]={arr:t0,start:true};
@@ -351,13 +380,29 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
  if(i!=null)pickStation(i)});
 
 // ---------- clock
-let T=420,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now();
+const TS=innerWidth<820?1.05:.75;let T=420,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now();
 const syncPP=()=>{$('pp').textContent=play?'❚❚':'▶';$('pp').setAttribute('aria-label',play?'Pause':'Lecture')};syncPP();
 $('pp').addEventListener('click',()=>{play=!play;syncPP()});$('tm').addEventListener('input',()=>{T=+$('tm').value});
 function placeTrains(){let n=0;for(const r of runs){const t=r.t;if(T<t[0]||T>t[t.length-1])continue;let k=1;while(k<t.length-1&&t[k]<T)k++;const a=ST[r.st[k-1]],b=ST[r.st[k]],f=t[k]>t[k-1]?Math.min(1,Math.max(0,(T-t[k-1])/(t[k]-t[k-1]))):0;
-  V.set(a.x+(b.x-a.x)*f,.02,a.z+(b.z-a.z)*f);Q.setFromAxisAngle(UP,Math.atan2(-(b.z-a.z),b.x-a.x));M4.compose(V,Q,SC.set(.75,.75,.75));trMesh.setMatrixAt(n++,M4)}
+  V.set(a.x+(b.x-a.x)*f,.02,a.z+(b.z-a.z)*f);Q.setFromAxisAngle(UP,Math.atan2(-(b.z-a.z),b.x-a.x));M4.compose(V,Q,SC.set(TS,TS,TS));trMesh.setMatrixAt(n++,M4)}
  trMesh.count=n;trMesh.instanceMatrix.needsUpdate=true;$('legend').innerHTML=`<span>${n}</span> TGV gratuits roulent à ${hm(Math.floor(T))} · glisse pour déplacer, clic droit pour pivoter, molette pour zoomer`}
-let fitted=false;function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!fitted){fitted=true;const a=Math.max(.5,w/h);if(a<1.25){const f=1.25/a;cam.position.set(-1,105*f,62*f)}}}
+const MOB=matchMedia('(max-width:820px)'),sheet=$('sheet');let sh='mid';
+const sheetPx=()=>MOB.matches?sheet.getBoundingClientRect().height:0;
+function fitView(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const vis=h-(MOB.matches?Math.min(sheetPx(),h*.6)+50:0),k=2*Math.tan(18*Math.PI/180),d=Math.max(122,(MOB.matches?88:112)/(k*w/h),(MOB.matches?86:96)/(k*vis/h));ctl.target.set(-1,0,3);cam.position.set(-1,d*105/122,3+d*62/122);ctl.update()}
+function offset(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const o=MOB.matches?Math.min(sheetPx(),h*.6)/2-20:0;if(o>0)cam.setViewOffset(w,h,0,o,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+let fitted=false;function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;offset();if(!fitted){fitted=true;fitView()}}
+const SH={min:()=>118,mid:()=>Math.round(innerHeight*.5),max:()=>Math.round(innerHeight-(70+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0)))};
+function setSheet(st,px){if(!MOB.matches)return;sh=st;sheet.style.setProperty('--sh',(px??SH[st]())+'px');setTimeout(offset,300)}
+$('grab').addEventListener('click',()=>{if(!dragged)setSheet(sh==='max'?'mid':sh==='mid'?'max':'mid')});
+let dy=null,h0=0,dragged=false;
+for(const el of [$('grab'),sheet.querySelector('header')]){
+ el.addEventListener('pointerdown',e=>{if(!MOB.matches)return;dy=e.clientY;h0=sheet.getBoundingClientRect().height;dragged=false;sheet.classList.add('drag');el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(dy==null)return;const d=dy-e.clientY;if(Math.abs(d)>6)dragged=true;sheet.style.setProperty('--sh',Math.max(110,Math.min(innerHeight-60,h0+d))+'px')});
+ el.addEventListener('pointerup',()=>{if(dy==null)return;dy=null;sheet.classList.remove('drag');if(!dragged)return;const hh=sheet.getBoundingClientRect().height,c=['min','mid','max'].map(k=>[k,Math.abs(SH[k]()-hh)]).sort((a,b)=>a[1]-b[1])[0][0];setSheet(c);setTimeout(()=>dragged=false,50)})}
+MOB.addEventListener('change',()=>{sheet.style.removeProperty('--sh');offset()});addEventListener('resize',()=>{if(MOB.matches&&!sheet.classList.contains('drag'))setSheet(sh)});
+$('mfit').addEventListener('click',fitView);
+for(const id of ['qo','qd'])$(id).addEventListener('focus',()=>setSheet('max'));
+renderer.domElement.addEventListener('pointerdown',()=>{if(MOB.matches&&sh==='max')setSheet('mid')});
 const ro=new ResizeObserver(resize);ro.observe(host);
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(play){T+=dt*(+$('spd').value)/60;if(T>=1440)T-=1440;$('tm').value=Math.floor(T)}
  $('clk').textContent=hm(Math.floor(T));placeTrains();ctl.update();renderer.render(scene,cam);placeLabels();requestAnimationFrame(frame)}
